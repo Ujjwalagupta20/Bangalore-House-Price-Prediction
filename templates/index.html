@@ -1,0 +1,101 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Bangalore House Price Prediction</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+</head>
+
+<body>
+    <div class="bg-dark">
+    <div class="container">
+        <div class="row">
+            <div class="card" style="width:100%; height:100%;margin-top:50px">
+              <div class="card-header" style="text-align: center">
+                  <h1>Welcome to House Price Predicor</h1>
+              </div>
+              <div class="card-body">
+                  <form method="post" accept-charset="utf-8">
+                      <div class="row g-3">
+                          <div class="col-md-6 text-center">
+                              <label class="form-label mb-2"><b>Select the Location:</b></label>
+                              <select class="select-picker form-control" id="location" name="location" required="1">
+                                  {% for location in locations %}                        
+                                  <option value="{{ location }}">{{ location }}</option>
+                                  {% endfor %}
+                              </select>
+                          </div>
+                          <div class="col-md-6 text-center">
+                              <label class="form-label mb-2"><b>Enter BHK:</b></label>
+                              <select class="form-control" id="bhk" name="bhk" required>
+                                     <option value="" disabled selected>Select BHK</option>
+                                     <option value="1">1 BHK</option>
+                                     <option value="2">2 BHK</option>
+                                     <option value="3">3 BHK</option>
+                                     <option value="4">4 BHK</option>
+                                     <option value="5">5 BHK</option>
+                                     <option value="6">6 BHK</option>
+                              </select>  
+                           </div> 
+                          <div class="col-md-6 text-center">
+                              <label class="form-label mb-2"><b>Enter Number of Bathrooms:</b></label>
+                              <select class="form-control" id="bath" name="bath" required>
+                                      <option value="" disabled selected>Select Bathrooms</option>
+                                      <option value="1">1</option>
+                                      <option value="2">2</option>
+                                      <option value="3">3</option>
+                                      <option value="4">4</option>
+                                      <option value="5">5</option>
+                                      <option value="6">6</option>
+                               </select>
+                           </div>   
+                          <div class="col-md-6 text-center">
+                              <label class="form-label mb-2"><b>Enter Square Feet:</b></label>
+                              <input type="text" class="form-control" id="total_sqft" name="total_sqft" placeholder="Enter Square Feet">
+                           </div> 
+                          <div class="col-md-12 form-group">
+                              <button class="btn btn-primary form-control" onclick="send_data()">Predict Price</button>
+                          </div>
+                     </div>
+                  </form>
+                  <br>
+                  <div class="col-md-12" style="text-align: center">
+                      <h3 class="mt-4"><span id="prediction"></span></h3>
+                  </div>
+                     
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+   
+    <script>
+        function form_handler(event){
+            event.preventDefault(); // Don't submit the form normally
+        }
+        function send_data()
+            {
+                document.querySelector('form').addEventListener("submit",form_handler);
+                var fd=new FormData(document.querySelector('form'));
+                var xhr=new XMLHttpRequest();
+                xhr.open('POST','/predict',true);
+        document.getElementById("prediction").innerHTML="Wait Predicting Price!.....";
+               xhr.onreadystatechange=function(){
+                   if(xhr.readyState==XMLHttpRequest.DONE) {
+                       document.getElementById("prediction").innerHTML="Prediction: Rs"+xhr.responseText;
+                
+               } 
+            };
+                xhr.onload=function(){};
+                xhr.send(fd);
+            }
+    </script>
+
+</body>
+</html>
